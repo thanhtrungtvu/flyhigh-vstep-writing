@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fly High English — VSTEP B1 Writing Coach</title>
+<meta name="theme-color" content="#1a73e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="VSTEP Writing">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231a73e8'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle'%3E✈️%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Fly High English — VSTEP B1 Writing Coach","short_name":"VSTEP Writing","start_url":".","display":"standalone","background_color":"%23f8f9fa","theme_color":"%231a73e8","icons":[{"src":"data:image/svg+xml,%253Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%253E%253Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%25231a73e8%27/%253E%253Ctext x=%2750%27 y=%2766%27 font-size=%2748%27 text-anchor=%27middle%27%253E✈️%253C/text%253E%253C/svg%253E","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1a73e8; --primary-dark:#1557b0; --accent:#f9ab00; --success:#34a853;
+  --error:#ea4335; --bg:#f8f9fa; --card:#ffffff; --text:#202124; --muted:#5f6368;
+  --radius:12px; --radius-sm:8px; --shadow:0 1px 3px rgba(60,64,67,.15),0 4px 12px rgba(60,64,67,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;line-height:1.55}
+button{font-family:inherit;cursor:pointer;border:none}
+textarea{font-family:inherit}
+.hidden{display:none!important}
+
+/* ===== Header / Footer ===== */
+.app-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.app-header .logo{font-weight:900;font-size:1.05rem;white-space:nowrap}
+.badge-level{background:var(--accent);color:#3c2e00;font-weight:800;font-size:.7rem;padding:3px 9px;border-radius:999px;letter-spacing:.5px}
+.header-spacer{flex:1}
+.xp-chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.8rem;white-space:nowrap}
+.icon-btn{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;min-width:34px;height:34px;padding:0 10px;font-size:.8rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.32)}
+.app-footer{background:#1c2733;color:#cfd8e3;text-align:center;padding:14px 16px;font-size:.85rem;font-weight:700;margin-top:auto}
+.app-footer b{color:#fff}
+
+/* ===== Layout ===== */
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:18px 14px 36px}
+.screen{display:none;animation:fadeUp .35s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+h1{font-size:1.7rem;font-weight:900;line-height:1.25}
+h2{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+h3{font-size:1.02rem;font-weight:800}
+.vi{display:none;color:var(--muted);font-size:.86em;font-style:italic}
+body.show-vi .vi{display:block;margin-top:2px}
+small.note{color:var(--muted)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-sm);padding:12px 22px;font-weight:800;font-size:1rem;min-height:44px;transition:transform .12s,box-shadow .12s,background .2s;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(26,115,232,.35)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-accent{background:var(--accent);color:#3c2e00;box-shadow:0 4px 14px rgba(249,171,0,.35)}
+.btn-ghost{background:#eef3fb;color:var(--primary)}
+.btn-danger{background:#fdecea;color:var(--error)}
+.btn-success{background:var(--success);color:#fff}
+.btn-block{width:100%}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-row .btn{flex:1;min-width:140px}
+
+/* ===== Welcome / Goodbye ===== */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 18px;background:linear-gradient(160deg,#e8f1fe 0%,#ffffff 60%);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero .plane{font-size:3.6rem;animation:fly 3.4s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.brand-name{font-size:2rem;font-weight:900;color:var(--primary);letter-spacing:.5px;margin-top:6px}
+.brand-zalo{display:inline-flex;align-items:center;gap:8px;background:#0068ff;color:#fff;font-weight:900;padding:8px 20px;border-radius:999px;margin-top:12px;font-size:1.02rem;box-shadow:0 4px 14px rgba(0,104,255,.35)}
+.hero .tagline{margin-top:14px;font-size:1.08rem;color:var(--muted);max-width:520px}
+.hero ul.featlist{list-style:none;margin:18px 0 6px;display:grid;gap:8px;text-align:left;font-weight:700}
+.hero ul.featlist li::before{content:"✅ ";}
+.confetti{font-size:2.2rem;letter-spacing:6px}
+
+/* ===== Tabs ===== */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab-btn{flex:1;background:#e8eef7;color:var(--muted);border-radius:var(--radius-sm);padding:11px;font-weight:800;font-size:.95rem;min-height:44px}
+.tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(26,115,232,.3)}
+
+/* ===== Prompt list ===== */
+.prompt-item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid transparent}
+.prompt-item:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(60,64,67,.18)}
+.prompt-item .pnum{flex:0 0 44px;height:44px;border-radius:50%;background:#e8f1fe;color:var(--primary);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.prompt-item.done .pnum{background:var(--success);color:#fff}
+.prompt-item .pinfo{flex:1;min-width:0}
+.prompt-item .ptitle{font-weight:800;font-size:.98rem}
+.prompt-item .pmeta{font-size:.78rem;color:var(--muted);font-weight:700;display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.tag{display:inline-block;font-size:.68rem;font-weight:900;padding:2px 8px;border-radius:999px}
+.tag-email{background:#e6f4ea;color:#137333}.tag-essay{background:#fef3e0;color:#a36a00}
+.pbest{font-weight:900;color:var(--accent);font-size:.95rem;white-space:nowrap}
+
+/* ===== Progress bar ===== */
+.progress-wrap{background:#e3e9f1;border-radius:999px;height:12px;overflow:hidden;margin:8px 0 4px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ffd45e);border-radius:999px;width:0%;transition:width .6s ease}
+
+/* ===== Writing screen ===== */
+.timer-bar{position:sticky;top:58px;z-index:40;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;padding:10px 16px;margin-bottom:14px}
+.timer-display{font-size:1.6rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--primary)}
+.timer-bar.warn .timer-display{color:var(--error);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.timer-track{flex:1;background:#e3e9f1;height:10px;border-radius:999px;overflow:hidden}
+.timer-track-fill{height:100%;background:var(--primary);width:100%;border-radius:999px;transition:width 1s linear}
+.timer-bar.warn .timer-track-fill{background:var(--error)}
+.task-card .bullets{margin:10px 0 0 4px;list-style:none}
+.task-card .bullets li{padding-left:24px;position:relative;margin-bottom:4px;font-weight:600}
+.task-card .bullets li::before{content:"✏️";position:absolute;left:0}
+.editor{width:100%;min-height:300px;border:2px solid #dadce0;border-radius:var(--radius);padding:16px;font-size:1.02rem;line-height:1.7;resize:vertical;background:#fff;transition:border-color .2s}
+.editor:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,115,232,.15)}
+.editor-meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.88rem;color:var(--muted);margin-top:8px;flex-wrap:wrap;gap:6px}
+.wc-ok{color:var(--success)}.wc-low{color:var(--error)}
+details.hints{margin-top:12px;background:#f1f6fe;border-radius:var(--radius-sm);padding:12px 16px}
+details.hints summary{font-weight:800;color:var(--primary);cursor:pointer}
+details.hints ul{margin:8px 0 0 20px}
+
+/* ===== Feedback ===== */
+.band-hero{text-align:center;padding:26px 16px;background:linear-gradient(160deg,#fff8e6,#ffffff);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px}
+.band-score{font-size:3.2rem;font-weight:900;color:var(--primary);line-height:1}
+.band-label{font-weight:800;color:var(--muted);margin-top:4px}
+.stars{font-size:2rem;letter-spacing:4px;margin-top:6px}
+.xp-gain{display:inline-block;background:var(--accent);color:#3c2e00;font-weight:900;border-radius:999px;padding:5px 16px;margin-top:10px;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.crit{margin-bottom:14px}
+.crit .crit-head{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem;margin-bottom:4px}
+.crit-bar{background:#e3e9f1;height:12px;border-radius:999px;overflow:hidden}
+.crit-fill{height:100%;border-radius:999px;width:0%;transition:width .8s ease}
+.crit small{color:var(--muted);font-weight:600}
+.fb-list{list-style:none;margin-top:8px}
+.fb-list li{padding:8px 10px 8px 34px;position:relative;border-radius:var(--radius-sm);margin-bottom:6px;font-weight:600;font-size:.94rem}
+.fb-list.good li{background:#e6f4ea}.fb-list.good li::before{content:"💪";position:absolute;left:8px}
+.fb-list.improve li{background:#fef3e0}.fb-list.improve li::before{content:"🎯";position:absolute;left:8px}
+.fb-list.errors li{background:#fdecea}.fb-list.errors li::before{content:"🔧";position:absolute;left:8px}
+.model-box{background:#f1f6fe;border-left:4px solid var(--primary);border-radius:var(--radius-sm);padding:16px;white-space:pre-wrap;font-size:.96rem;margin-top:10px}
+.ai-box{background:#fff;border:2px dashed var(--accent);border-radius:var(--radius);padding:16px;margin-top:10px;white-space:pre-wrap;font-size:.95rem}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Dashboard ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;text-align:center}
+.stat-card .num{font-size:1.6rem;font-weight:900;color:var(--primary)}
+.stat-card .lbl{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:140px;padding:10px 4px 0}
+.chart .bar{flex:1;max-width:48px;background:linear-gradient(180deg,var(--primary),#6ea8f4);border-radius:6px 6px 0 0;position:relative;min-height:4px;transition:height .6s ease}
+.chart .bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:900;color:var(--primary)}
+.chart-base{border-top:2px solid #dadce0;display:flex;gap:8px;padding:4px 4px 0}
+.chart-base i{flex:1;max-width:48px;text-align:center;font-size:.66rem;color:var(--muted);font-style:normal;font-weight:700;overflow:hidden;white-space:nowrap}
+table.attempts{width:100%;border-collapse:collapse;font-size:.86rem}
+table.attempts th{text-align:left;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;padding:8px 6px;border-bottom:2px solid #e3e9f1}
+table.attempts td{padding:9px 6px;border-bottom:1px solid #eef1f5;font-weight:600}
+table.attempts td.band{font-weight:900;color:var(--primary)}
+
+/* ===== Modal ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,30,46,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:var(--radius);max-width:440px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:fadeUp .25s ease}
+.modal h3{margin-bottom:8px}
+.modal input[type=password],.modal input[type=text]{width:100%;border:2px solid #dadce0;border-radius:var(--radius-sm);padding:11px;font-size:.95rem;margin:10px 0;font-family:inherit}
+
+/* ===== Toast ===== */
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(20px);background:#202124;color:#fff;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.9rem;opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  h1{font-size:1.4rem}
+  .app-header .logo{font-size:.92rem}
+  .timer-bar{top:54px}
+  .btn-row .btn{min-width:110px}
+}
+@media print{
+  .app-header,.app-footer,.btn,.btn-row,.tabs,.timer-bar,.icon-btn{display:none!important}
+  body{background:#fff}
+  .card,.prompt-item,.band-hero{box-shadow:none;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <span class="logo">✈️ Fly High English</span>
+  <span class="badge-level">VSTEP B1</span>
+  <span class="header-spacer"></span>
+  <span class="xp-chip">⭐ <span id="xpDisplay">0</span> XP</span>
+  <button class="icon-btn" id="langBtn" title="Tiếng Việt / English">VI</button>
+  <button class="icon-btn" id="settingsBtn" title="Settings / Cài đặt">⚙️</button>
+</header>
+
+<main>
+
+<!-- ============ WELCOME ============ -->
+<section class="screen active" id="screen-welcome">
+  <div class="hero">
+    <div class="plane">✈️</div>
+    <div class="brand-name">Fly High English</div>
+    <a class="brand-zalo" href="https://zalo.me/0907294800" target="_blank" rel="noopener">💬 Zalo 0907294800</a>
+    <h1 style="margin-top:18px">VSTEP B1 Writing Coach</h1>
+    <p class="tagline">Practice 10 real exam-style writing tasks with an exam timer, instant feedback, and a progress dashboard — all offline on your phone.
+      <span class="vi">Luyện 10 đề viết theo định dạng VSTEP thật với đồng hồ thi, phản hồi tức thì và bảng theo dõi tiến độ — hoạt động ngoại tuyến trên điện thoại.</span>
+    </p>
+    <ul class="featlist">
+      <li>10 VSTEP-style prompts — 5 emails (Task 1) + 5 essays (Task 2)</li>
+      <li>Real exam timer: 20 minutes (Task 1) / 40 minutes (Task 2)</li>
+      <li>AI-style feedback on 4 VSTEP criteria + model answers</li>
+      <li>XP, stars &amp; progress dashboard saved on your device</li>
+    </ul>
+    <div class="btn-row" style="width:100%;max-width:420px">
+      <button class="btn btn-primary btn-block" onclick="goHome()">🚀 Start Practicing <span style="font-weight:600;font-size:.85em">/ Bắt đầu luyện</span></button>
+    </div>
+    <p style="margin-top:14px"><small class="note">💡 Tip: open your browser menu and choose <b>"Add to Home screen"</b> to install this app.<span class="vi">Mẹo: mở menu trình duyệt và chọn "Thêm vào màn hình chính" để cài app.</span></small></p>
+  </div>
+</section>
+
+<!-- ============ HOME (Prompts + Dashboard) ============ -->
+<section class="screen" id="screen-home">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabPromptsBtn" onclick="switchTab('prompts')">📝 Writing Tasks</button>
+    <button class="tab-btn" id="tabDashBtn" onclick="switchTab('dash')">📊 My Progress</button>
+  </div>
+
+  <div id="tab-prompts">
+    <div class="card" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.9rem">
+        <span>🏁 Course progress <span class="vi">Tiến độ khoá luyện</span></span>
+        <span id="overallPct">0/10</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="overallFill"></div></div>
+      <small class="note">Complete all 10 tasks to finish your VSTEP B1 writing journey! <span class="vi">Hoàn thành cả 10 đề để kết thúc hành trình luyện viết B1!</span></small>
+    </div>
+    <h2 style="margin:14px 0 10px">✉️ Task 1 — Emails &amp; Letters <small class="note" style="font-weight:600">(120 words · 20 min)</small></h2>
+    <div id="listTask1"></div>
+    <h2 style="margin:18px 0 10px">📄 Task 2 — Essays <small class="note" style="font-weight:600">(250 words · 40 min)</small></h2>
+    <div id="listTask2"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showScreen('screen-goodbye');renderGoodbye()">👋 Finish &amp; Exit</button>
+    </div>
+  </div>
+
+  <div id="tab-dash" class="hidden">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="stAttempts">0</div><div class="lbl">Attempts<span class="vi">Lượt làm</span></div></div>
+      <div class="stat-card"><div class="num" id="stAvg">–</div><div class="lbl">Avg band<span class="vi">Điểm TB</span></div></div>
+      <div class="stat-card"><div class="num" id="stBest">–</div><div class="lbl">Best band<span class="vi">Cao nhất</span></div></div>
+      <div class="stat-card"><div class="num" id="stWords">0</div><div class="lbl">Words written<span class="vi">Số từ đã viết</span></div></div>
+      <div class="stat-card"><div class="num" id="stXP">0</div><div class="lbl">Total XP</div></div>
+    </div>
+    <div class="card">
+      <h3>📈 Recent scores <span class="vi">Điểm gần đây</span></h3>
+      <div class="chart" id="chartBars"></div>
+      <div class="chart-base" id="chartLabels"></div>
+      <small class="note" id="chartEmpty">No attempts yet — write your first task to see your chart! <span class="vi">Chưa có bài nào — hãy viết bài đầu tiên để xem biểu đồ!</span></small>
+    </div>
+    <div class="card">
+      <h3>🗂️ Attempt history <span class="vi">Lịch sử bài viết</span></h3>
+      <div style="overflow-x:auto">
+        <table class="attempts"><thead><tr><th>Date</th><th>Task</th><th>Words</th><th>Band</th></tr></thead><tbody id="historyBody"></tbody></table>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-danger" onclick="clearData()">🗑️ Reset all data</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITING ============ -->
+<section class="screen" id="screen-write">
+  <div class="timer-bar" id="timerBar">
+    <span style="font-size:1.3rem">⏱️</span>
+    <span class="timer-display" id="timerDisplay">20:00</span>
+    <div class="timer-track"><div class="timer-track-fill" id="timerFill"></div></div>
+    <button class="icon-btn" id="pauseBtn" onclick="togglePause()" style="background:#e8eef7;color:var(--primary)">⏸</button>
+  </div>
+
+  <div class="card task-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+      <h2 id="wTitle" style="margin:0"></h2>
+      <span id="wTag"></span>
+    </div>
+    <p id="wText" style="margin-top:8px;font-weight:600"></p>
+    <ul class="bullets" id="wBullets"></ul>
+    <p style="margin-top:10px"><small class="note" id="wReq"></small></p>
+    <details class="hints">
+      <summary>💡 Show writing hints <span class="vi">Xem gợi ý viết</span></summary>
+      <ul id="wHints"></ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>✍️ Your answer <span class="vi">Bài viết của bạn</span></h3>
+    <textarea class="editor" id="editor" placeholder="Start writing here… / Bắt đầu viết tại đây…" spellcheck="true"></textarea>
+    <div class="editor-meta">
+      <span>Words: <span id="wcNow" class="wc-low">0</span> / <span id="wcTarget">120</span></span>
+      <span id="autosaveNote">💾 Draft auto-saved <span class="vi">Tự động lưu nháp</span></span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="exitWriting()">← Back</button>
+      <button class="btn btn-primary" onclick="submitWriting(false)">✅ Submit for feedback <span class="vi" style="display:inline;color:#cfe2ff">Nộp bài</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="screen" id="screen-feedback">
+  <div class="band-hero">
+    <div style="font-weight:800;color:var(--muted)">Estimated VSTEP band <span class="vi">Điểm ước tính</span></div>
+    <div class="band-score" id="fbBand">0.0</div>
+    <div class="band-label" id="fbBandLabel"></div>
+    <div class="stars" id="fbStars"></div>
+    <div><span class="xp-gain" id="fbXP">+0 XP</span></div>
+  </div>
+
+  <div class="card">
+    <h3>📐 VSTEP criteria <span class="vi">Tiêu chí chấm VSTEP</span></h3>
+    <div id="fbCriteria"></div>
+  </div>
+
+  <div class="card">
+    <h3>💪 Strengths <span class="vi">Điểm mạnh</span></h3>
+    <ul class="fb-list good" id="fbStrengths"></ul>
+    <h3 style="margin-top:14px">🎯 Areas to improve <span class="vi">Cần cải thiện</span></h3>
+    <ul class="fb-list improve" id="fbImprove"></ul>
+    <div id="fbErrWrap">
+      <h3 style="margin-top:14px">🔧 Language fixes <span class="vi">Sửa lỗi ngôn ngữ</span></h3>
+      <ul class="fb-list errors" id="fbErrors"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🤖 AI Coach (Claude) <span class="vi">Huấn luyện viên AI</span></h3>
+    <p><small class="note">Get deeper personal feedback from Claude AI. Requires internet + an API key (add it in ⚙️ Settings).
+    <span class="vi">Nhận phản hồi sâu hơn từ AI Claude. Cần internet + API key (thêm trong ⚙️ Cài đặt).</span></small></p>
+    <div class="btn-row">
+      <button class="btn btn-accent" id="aiBtn" onclick="getAIFeedback()">✨ Get AI Coach feedback</button>
+    </div>
+    <div class="ai-box hidden" id="aiBox"></div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Model answer <span class="vi">Bài mẫu</span></h3>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn btn-ghost" id="modelToggle" onclick="toggleModel()">👀 Show model answer</button>
+    </div>
+    <div class="model-box hidden" id="modelBox"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="retryTask()">🔁 Try again</button>
+    <button class="btn btn-primary" onclick="goHome()">📚 All tasks</button>
+    <button class="btn btn-success" onclick="showScreen('screen-goodbye');renderGoodbye()">🏁 Finish &amp; Exit</button>
+  </div>
+</section>
+
+<!-- ============ GOODBYE ============ -->
+<section class="screen" id="screen-goodbye">
+  <div class="hero">
+    <div class="confetti">🎉⭐🎉</div>
+    <div class="plane">✈️</div>
+    <h1 id="byeHeadline">Great work today!</h1>
+    <p class="tagline" id="byeStats"></p>
+    <p class="tagline" style="margin-top:8px">Keep practicing a little every day — your VSTEP B1 success is on the way!
+      <span class="vi">Hãy luyện tập mỗi ngày một chút — thành công VSTEP B1 đang đến gần!</span></p>
+    <div class="brand-name" style="margin-top:20px">Fly High English</div>
+    <a class="brand-zalo" href="https://zalo.me/0907294800" target="_blank" rel="noopener">💬 Zalo 0907294800</a>
+    <p style="margin-top:10px"><small class="note">Questions about VSTEP classes? Message Mr. Trung on Zalo!
+      <span class="vi">Thắc mắc về lớp VSTEP? Nhắn thầy Trung qua Zalo nhé!</span></small></p>
+    <div class="btn-row" style="width:100%;max-width:420px">
+      <button class="btn btn-primary btn-block" onclick="goHome()">🔄 Practice more</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="app-footer">✈️ <b>Fly High English</b> | Zalo <b>0907294800</b></footer>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-backdrop hidden" id="settingsModal">
+  <div class="modal">
+    <h3>⚙️ Settings <span class="vi">Cài đặt</span></h3>
+    <p><small class="note">Optional: paste a Claude API key to unlock the 🤖 AI Coach. The key is stored only on this device.
+    <span class="vi">Tuỳ chọn: dán API key của Claude để mở khoá AI Coach. Key chỉ lưu trên thiết bị này.</span></small></p>
+    <input type="password" id="apiKeyInput" placeholder="sk-ant-…" autocomplete="off">
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeSettings()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TIME-UP MODAL ============ -->
+<div class="modal-backdrop hidden" id="timeupModal">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:3rem">⏰</div>
+    <h3>Time's up! <span class="vi">Hết giờ!</span></h3>
+    <p style="margin:8px 0;font-weight:600">Just like the real exam, your answer will now be submitted for feedback.
+    <span class="vi">Giống kỳ thi thật, bài của bạn sẽ được nộp để chấm.</span></p>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-block" onclick="closeTimeUp()">📝 See my feedback</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================
+   Fly High English — VSTEP B1 Writing Coach (PWA)
+   Single-file, offline-capable. Data in localStorage.
+   ===================================================== */
+
+/* ---------- 10 VSTEP B1 prompts ---------- */
+const PROMPTS = [
+{
+  id:"t1-advice", type:"email", num:1, minutes:20, target:120,
+  title:"Email: Advice for learning English",
+  text:"You received an email from your friend Minh: “I really want to improve my English speaking, but I feel shy and I don't know how to practice. Can you help me?” Write an email to Minh.",
+  bullets:["respond to his feelings","give him at least two pieces of advice","invite him to practice English with you"],
+  keywords:[["shy","feel","worry","don't worry","understand"],["advice","should","try","practice","watch","listen","speak"],["invite","join","together","with me","club","weekend"]],
+  hints:["Open with: Dear Minh, / Hi Minh,","Useful: You should… / Why don't you…? / It's a good idea to…","Close with: Best wishes, / Your friend, + your name"],
+  model:"Hi Minh,\n\nThanks for your email. I understand how you feel — many students are shy about speaking English, so please don't worry. I felt exactly the same last year!\n\nHere is my advice. First, you should practice speaking for ten minutes every day. You can talk to yourself in the mirror or record your voice on your phone. Second, why don't you watch short English videos and repeat what the speakers say? This “shadowing” method really helped me improve my pronunciation.\n\nAlso, our class has a small English club every Sunday morning at the coffee shop near school. Would you like to join us this weekend? We can practice together, and I promise it's fun and friendly.\n\nWrite back soon and tell me what you think!\n\nBest wishes,\nLan"
+},
+{
+  id:"t1-invite", type:"email", num:2, minutes:20, target:120,
+  title:"Email: Invite a friend to your hometown",
+  text:"Your foreign friend Anna is visiting Vietnam next month. Write an email inviting her to visit your hometown, Trà Vinh.",
+  bullets:["invite her to visit you in Trà Vinh","describe two interesting places or things to do there","suggest how she can travel there and where she can stay"],
+  keywords:[["invite","visit","come","welcome","stay with"],["pagoda","beach","food","market","temple","beautiful","famous","try"],["bus","car","coach","travel","stay","hotel","my house","pick you up"]],
+  hints:["Open with: Dear Anna, / Hi Anna,","Useful: I'd love you to… / You really must see… / How about…?","Give one or two real details about Trà Vinh (Khmer pagodas, Ao Bà Om pond, coconut sweets!)"],
+  model:"Hi Anna,\n\nI was so happy to hear that you are visiting Vietnam next month! I would love to invite you to my hometown, Trà Vinh, in the Mekong Delta.\n\nThere are many interesting things to see here. First, you must visit our beautiful Khmer pagodas — Hang Pagoda is my favourite because hundreds of storks live in its garden. Second, we can walk around Ao Bà Om, a peaceful square pond surrounded by huge old trees. Of course, I will also take you to the night market to try coconut sweets and fresh river fish.\n\nYou can take a comfortable coach from Ho Chi Minh City; the trip takes about three hours. Please stay at my house — my family would be very happy to welcome you.\n\nLet me know when you can come!\n\nBest wishes,\nTrung"
+},
+{
+  id:"t1-job", type:"email", num:3, minutes:20, target:120,
+  title:"Email: Your new job",
+  text:"Your friend David wrote to you: “I heard you started a new job last month. How is it going? Tell me everything!” Write a reply to David.",
+  bullets:["tell him what your new job is","describe two things you like about it","suggest meeting him to talk more"],
+  keywords:[["job","work","company","office","teacher","staff","position","started"],["like","love","enjoy","colleagues","friendly","salary","learn","interesting"],["meet","coffee","weekend","see you","catch up","free"]],
+  hints:["Open with: Hi David,","Useful: I work as… / What I love most is… / The best thing about it is…","End with a clear suggestion: Are you free on Saturday?"],
+  model:"Hi David,\n\nThanks for your email — yes, the news is true! Last month I started working as a receptionist at a new hotel in the city centre, and I'm really enjoying it so far.\n\nThere are two things I especially like. First, my colleagues are kind and helpful; they always answer my questions patiently, so I never feel stressed. Second, I get to speak English with foreign guests every day, which is perfect because I'm preparing for the VSTEP exam. My speaking has already improved a lot!\n\nAnyway, I have so much more to tell you. Are you free this Saturday afternoon? We could meet at the coffee shop near the park and catch up properly.\n\nHope to see you soon!\n\nBest wishes,\nHoa"
+},
+{
+  id:"t1-apology", type:"email", num:4, minutes:20, target:120,
+  title:"Email: Apologize and rearrange a meeting",
+  text:"You promised to help your classmate Lan prepare for her English test tomorrow, but now you cannot come. Write an email to Lan.",
+  bullets:["apologize for not being able to come","explain why you cannot come","suggest another day and time to help her"],
+  keywords:[["sorry","apologize","apologise","afraid","unfortunately"],["because","mother","sick","family","busy","have to","problem","doctor"],["instead","how about","tomorrow","sunday","saturday","time","meet","free"]],
+  hints:["Open with: Dear Lan, / Hi Lan,","Useful: I'm really sorry, but… / I'm afraid I can't… because…","Offer a clear new plan: How about Sunday at 9 a.m. at the library?"],
+  model:"Hi Lan,\n\nI'm writing to say how sorry I am, but I can't come to help you with your English test preparation tomorrow afternoon as we planned.\n\nThe reason is that my mother suddenly got sick this morning, and I have to take her to the doctor in Cần Thơ tomorrow. I really feel bad about this because I know your test is important and you were counting on me.\n\nHowever, I still really want to help you. How about meeting on Sunday morning at 9 o'clock at the school library instead? Your test is on Monday, so we will still have time to review grammar and practice the reading part together. I can also lend you my notebook with all my notes.\n\nOnce again, I'm so sorry. Please let me know if Sunday works for you.\n\nYour friend,\nNam"
+},
+{
+  id:"t1-film", type:"email", num:5, minutes:20, target:120,
+  title:"Email: Recommend a film",
+  text:"Your pen friend Emma asked: “I want to watch something good this weekend. Can you recommend a film you have seen recently?” Write a reply to Emma.",
+  bullets:["name a film you watched recently and say what kind of film it is","explain two reasons why you like it","suggest watching another film together online some day"],
+  keywords:[["film","movie","watched","saw","comedy","action","animation","cartoon","drama"],["because","funny","story","actor","music","exciting","beautiful","character","interesting"],["together","online","watch with","some day","weekend","video call","next"]],
+  hints:["Open with: Hi Emma,","Useful: It's about… / What I liked most was… / The acting/music is amazing","Be specific — a real film name makes your email stronger"],
+  model:"Hi Emma,\n\nGreat to hear from you! If you want something good this weekend, I really recommend a film I watched last Sunday: “Inside Out”. It's a famous animated film about the emotions living inside a young girl's mind.\n\nI love this film for two reasons. First, the story is both funny and touching — I laughed a lot, but I also almost cried at the end. Second, it teaches an important lesson: sadness is not our enemy, and all our feelings matter. The colourful animation and sweet music make it even better.\n\nBy the way, why don't we watch a film together online some day? We could start a video call, press play at the same time, and chat about it afterwards. It would be so much fun!\n\nLet me know what you think.\n\nBest wishes,\nMai"
+},
+{
+  id:"t2-uniform", type:"essay", num:6, minutes:40, target:250,
+  title:"Essay: School uniforms",
+  text:"Some people think that all students should wear uniforms at school. Others believe students should wear whatever they like. What is your opinion? Give reasons and examples to support your answer. Write at least 250 words.",
+  bullets:["state your opinion clearly in the introduction","give at least two reasons with examples","write a clear conclusion"],
+  keywords:[["opinion","believe","think","agree","disagree","in my view"],["equal","equality","discipline","money","poor","rich","time","choose","freedom","comfortable","example"],["conclusion","in conclusion","to sum up","in summary"]],
+  hints:["Structure: Introduction → Body 1 → Body 2 → Conclusion (4 paragraphs)","Useful: In my opinion… / One important reason is… / For example…","Linkers: Firstly, Moreover, However, In conclusion"],
+  model:"Nowadays, whether students should wear uniforms at school is a topic that many parents and teachers discuss. While some people believe students should dress freely, I strongly agree that school uniforms bring more benefits.\n\nFirstly, uniforms create equality among students. At school, it is impossible to know who comes from a rich or poor family when everyone wears the same clothes. As a result, students are judged by their character and effort, not by expensive fashion brands. For example, at my high school in Trà Vinh, all of us wore simple white shirts, and nobody ever felt ashamed of their family's income.\n\nSecondly, uniforms save time and money. Students do not waste twenty minutes every morning choosing what to wear, and parents only need to buy two or three sets of clothes for the whole school year. This is much cheaper than following fashion trends, which change every few months.\n\nHowever, I understand the other view. Some people argue that uniforms limit students' freedom and creativity. This may be true, but in my opinion, students can still express themselves through their hobbies, their ideas in class, and their activities after school. Clothes are not the only way to show personality.\n\nIn conclusion, I believe that school uniforms should be required because they build equality and save families time and money. Although free clothing gives students more choice, the advantages of uniforms are clearly greater, especially in a developing country like Vietnam."
+},
+{
+  id:"t2-social", type:"essay", num:7, minutes:40, target:250,
+  title:"Essay: Social media — good or bad?",
+  text:"Social media such as Facebook, TikTok and Zalo is now part of daily life in Vietnam. What are the advantages and disadvantages of using social media? Write at least 250 words.",
+  bullets:["describe at least two advantages","describe at least two disadvantages","give your overall opinion in the conclusion"],
+  keywords:[["advantage","benefit","connect","communicate","information","learn","news","business","free"],["disadvantage","however","waste time","addicted","addiction","fake news","privacy","sleep","compare"],["in conclusion","to sum up","overall","in summary"]],
+  hints:["Structure: Introduction → Advantages → Disadvantages → Conclusion","Useful: On the one hand… / On the other hand… / The main benefit is…","Give real examples: Zalo for family chats, TikTok study channels…"],
+  model:"These days, almost everyone in Vietnam uses social media such as Facebook, TikTok and Zalo every day. Like most technology, social media brings both clear benefits and serious problems.\n\nOn the one hand, social media has two main advantages. Firstly, it helps people connect easily and cheaply. For example, my aunt works in Japan, but thanks to video calls on Zalo, she can talk to my grandmother every evening for free. Secondly, social media is a useful learning tool. There are many channels that teach English, cooking and computer skills, so anyone with a smartphone can study new things without paying for a course.\n\nOn the other hand, there are also important disadvantages. The first problem is addiction and wasted time. Many young people scroll through short videos for three or four hours a day, so they sleep late and cannot concentrate at school the next morning. Another problem is fake news and unhealthy comparison. Some users believe false information, while others feel sad about their own lives because everyone else online looks rich, beautiful and successful.\n\nIn conclusion, social media is neither completely good nor completely bad — it depends on how we use it. In my opinion, the advantages are greater than the disadvantages if users have self-control. We should limit our screen time, follow useful pages, and always check information carefully before sharing it. If we do this, social media becomes a powerful tool instead of a dangerous habit."
+},
+{
+  id:"t2-city", type:"essay", num:8, minutes:40, target:250,
+  title:"Essay: City life or countryside life?",
+  text:"Some people prefer living in a big city, while others prefer living in the countryside. Which do you prefer? Give reasons and examples to support your answer. Write at least 250 words.",
+  bullets:["state which one you prefer","give at least two reasons with examples","mention one advantage of the other choice (balance)"],
+  keywords:[["prefer","city","countryside","live","life","in my opinion"],["fresh air","quiet","peaceful","traffic","job","opportunity","convenient","hospital","school","cheap","community","neighbor","neighbour","example"],["in conclusion","to sum up","in summary","overall"]],
+  hints:["Structure: Introduction → Reason 1 → Reason 2 (+ other view) → Conclusion","Useful: Although city life offers… , I still prefer…","Compare with real places you know: Trà Vinh vs. Ho Chi Minh City"],
+  model:"Where to live is one of the most important decisions in our lives. While many young people dream of moving to a big city, I personally prefer living in the countryside, for two main reasons.\n\nFirstly, the countryside offers a healthier and more peaceful environment. The air is fresh, there is little traffic noise, and food is often grown locally. For example, in my hometown near Trà Vinh, I wake up to the sound of birds instead of motorbikes, and my family eats vegetables from our own garden. In contrast, my cousin in Ho Chi Minh City spends two hours every day in traffic jams and often complains about air pollution.\n\nSecondly, the cost of living is much lower and the community is closer. A family can rent a whole house in the countryside for the price of a small room in the city. Moreover, neighbours know and help each other; when my father was sick last year, the whole neighbourhood came to visit and support us.\n\nOf course, I understand why cities attract people. They offer better jobs, bigger hospitals and more entertainment, which is why so many graduates move there. However, technology is changing this: with the internet, many people can now work online and earn city salaries while enjoying country life.\n\nIn conclusion, although big cities provide more opportunities, I prefer the countryside because of its healthy environment, low cost and warm community. For me, a peaceful life with family and good neighbours is the true meaning of happiness."
+},
+{
+  id:"t2-english", type:"essay", num:9, minutes:40, target:250,
+  title:"Essay: Should children learn English early?",
+  text:"Many parents in Vietnam want their children to start learning English at a very young age. Do you think this is a good idea? Give reasons and examples to support your answer. Write at least 250 words.",
+  bullets:["state your opinion clearly","give at least two reasons with examples","discuss one possible problem and answer it"],
+  keywords:[["opinion","agree","believe","good idea","think","support"],["young","brain","pronunciation","absorb","games","songs","future","job","confident","pressure","stress","play","example"],["in conclusion","to sum up","in summary"]],
+  hints:["Structure: Introduction → Reason 1 → Reason 2 → Problem + answer → Conclusion","Useful: Research shows that… / Take my niece as an example…","Linkers: Firstly, In addition, Some people worry that…, In conclusion"],
+  model:"English has become an essential skill in Vietnam, and many parents now send their children to English classes from the age of four or five. In my opinion, learning English early is a good idea, as long as it is done in the right way.\n\nFirstly, young children learn languages faster and more naturally than adults. Their brains absorb new sounds easily, so they can develop clear pronunciation without much effort. Take my niece as an example: she started watching English cartoons at five, and now, at eight, her accent is much better than mine, even though I have studied English for fifteen years.\n\nSecondly, starting early gives children more confidence and better opportunities in the future. A child who feels comfortable with English will not be afraid of speaking in class or in job interviews later. In today's Vietnam, almost every good job — in tourism, technology or business — requires English, so an early start is a real advantage.\n\nHowever, some people worry that early learning puts too much pressure on small children. This problem is real, but it depends on the teaching method. Young children should learn through songs, games and stories, not through grammar tests and homework. If lessons feel like playing, children will love English instead of fearing it.\n\nIn conclusion, I believe children should start learning English at a young age because they learn naturally and gain lifelong benefits. The key is to keep lessons fun and pressure-free, so that English becomes a joyful part of childhood."
+},
+{
+  id:"t2-environment", type:"essay", num:10, minutes:40, target:250,
+  title:"Essay: Protecting the environment",
+  text:"Environmental pollution is becoming a serious problem in many parts of Vietnam. What can individual people do in their daily lives to protect the environment? Give reasons and examples to support your answer. Write at least 250 words.",
+  bullets:["describe at least two or three actions individuals can do","explain why these actions help, with examples","write a clear conclusion with a message to the reader"],
+  keywords:[["pollution","environment","problem","serious","protect"],["plastic","bag","reuse","recycle","reduce","tree","plant","bicycle","bus","walk","electricity","save","water","rubbish","trash","example"],["in conclusion","to sum up","in summary","together","everyone","each person"]],
+  hints:["Structure: Introduction → Action 1 → Action 2/3 → Conclusion","Useful: One simple action is… / This matters because… / If everyone…, then…","Make it local: plastic bags at the market, motorbikes, the Mekong river"],
+  model:"Today, pollution is one of the most serious problems in Vietnam. Rivers are full of plastic, city air is smoky, and the weather is becoming hotter every year. Many people think only the government can solve this, but I believe individuals can make a real difference through small daily actions.\n\nFirstly, we can reduce our use of plastic. Every day, millions of plastic bags are given out at Vietnamese markets and used for only a few minutes, yet they pollute the soil and rivers for hundreds of years. If each person brings a cloth bag when shopping and refuses plastic straws, the amount of rubbish will drop quickly. My mother has used the same basket at Trà Vinh market for three years, and she saves hundreds of bags annually.\n\nSecondly, we can change how we travel and use energy. Instead of riding a motorbike for short trips, we can walk or cycle, which also keeps us healthy. At home, simple habits matter: turning off lights when leaving a room, using fans instead of air conditioning, and saving water while washing dishes. These actions reduce pollution and also save money for the family.\n\nFinally, each person can plant and protect trees. Trees clean the air, give shade in our hot climate, and protect the land from floods. A family that plants even two or three trees gives a gift to the next generation.\n\nIn conclusion, protecting the environment does not always require big projects. If every individual reduces plastic, saves energy and plants trees, millions of small actions will add up to a cleaner, greener Vietnam. The change starts with you and me, today."
+}
+];
+
+/* ---------- Storage ---------- */
+const DKEY="fhe_vstep_writing_v1";
+function loadData(){
+  try{ return JSON.parse(localStorage.getItem(DKEY)) || {xp:0,attempts:[],apiKey:""}; }
+  catch(e){ return {xp:0,attempts:[],apiKey:""}; }
+}
+function saveData(){ try{ localStorage.setItem(DKEY,JSON.stringify(DATA)); }catch(e){} }
+let DATA = loadData();
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400);
+}
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function countWords(t){ const m=t.trim().match(/[A-Za-zÀ-ỹ0-9''-]+/g); return m?m.length:0; }
+function updateXPDisplay(){ $("xpDisplay").textContent=DATA.xp; }
+
+/* ---------- Language toggle ---------- */
+$("langBtn").addEventListener("click",()=>{
+  document.body.classList.toggle("show-vi");
+  const on=document.body.classList.contains("show-vi");
+  $("langBtn").textContent=on?"EN":"VI";
+  toast(on?"Đã bật phụ đề tiếng Việt 🇻🇳":"Vietnamese hints off 🇬🇧");
+});
+
+/* ---------- Settings ---------- */
+$("settingsBtn").addEventListener("click",()=>{ $("apiKeyInput").value=DATA.apiKey||""; $("settingsModal").classList.remove("hidden"); });
+function closeSettings(){ $("settingsModal").classList.add("hidden"); }
+function saveSettings(){
+  DATA.apiKey=$("apiKeyInput").value.trim(); saveData(); closeSettings();
+  toast(DATA.apiKey?"API key saved ✅ AI Coach unlocked!":"API key removed");
+}
+
+/* ---------- Home / tabs ---------- */
+function goHome(){ stopTimer(); renderPromptList(); renderDashboard(); showScreen("screen-home"); }
+function switchTab(tab){
+  $("tab-prompts").classList.toggle("hidden",tab!=="prompts");
+  $("tab-dash").classList.toggle("hidden",tab!=="dash");
+  $("tabPromptsBtn").classList.toggle("active",tab==="prompts");
+  $("tabDashBtn").classList.toggle("active",tab==="dash");
+  if(tab==="dash") renderDashboard();
+}
+function bestBandFor(pid){
+  const a=DATA.attempts.filter(x=>x.pid===pid);
+  return a.length? Math.max(...a.map(x=>x.band)) : null;
+}
+function renderPromptList(){
+  const t1=$("listTask1"), t2=$("listTask2"); t1.innerHTML=""; t2.innerHTML="";
+  let done=0;
+  PROMPTS.forEach(p=>{
+    const best=bestBandFor(p.id);
+    if(best!==null) done++;
+    const div=document.createElement("div");
+    div.className="prompt-item"+(best!==null?" done":"");
+    div.innerHTML=`
+      <div class="pnum">${best!==null?"✓":p.num}</div>
+      <div class="pinfo">
+        <div class="ptitle">${esc(p.title)}</div>
+        <div class="pmeta">
+          <span class="tag ${p.type==="email"?"tag-email":"tag-essay"}">${p.type==="email"?"TASK 1 · EMAIL":"TASK 2 · ESSAY"}</span>
+          <span>⏱ ${p.minutes} min</span><span>📏 ${p.target}+ words</span>
+        </div>
+      </div>
+      ${best!==null?`<div class="pbest">★ ${best.toFixed(1)}</div>`:`<div style="color:var(--muted);font-weight:900">›</div>`}`;
+    div.addEventListener("click",()=>startTask(p.id));
+    (p.type==="email"?t1:t2).appendChild(div);
+  });
+  $("overallPct").textContent=`${done}/10`;
+  $("overallFill").style.width=(done*10)+"%";
+  updateXPDisplay();
+}
+
+/* ---------- Writing screen + exam timer ---------- */
+let current=null, timeLeft=0, timerInt=null, paused=false, timerTotal=0;
+
+function startTask(pid){
+  current=PROMPTS.find(p=>p.id===pid);
+  $("wTitle").textContent=`${current.num}. ${current.title}`;
+  $("wTag").innerHTML=`<span class="tag ${current.type==="email"?"tag-email":"tag-essay"}">${current.type==="email"?"TASK 1 · EMAIL":"TASK 2 · ESSAY"}</span>`;
+  $("wText").textContent=current.text;
+  $("wBullets").innerHTML=current.bullets.map(b=>`<li>${esc(b)}</li>`).join("");
+  $("wReq").innerHTML=`Write at least <b>${current.target} words</b> in <b>${current.minutes} minutes</b> — the same as the real VSTEP exam. <span class="vi">Viết ít nhất ${current.target} từ trong ${current.minutes} phút — giống đề thi VSTEP thật.</span>`;
+  $("wHints").innerHTML=current.hints.map(h=>`<li>${esc(h)}</li>`).join("");
+  $("wcTarget").textContent=current.target;
+  const draft=localStorage.getItem("fhe_draft_"+current.id)||"";
+  $("editor").value=draft; updateWC();
+  timerTotal=timeLeft=current.minutes*60; paused=false;
+  $("pauseBtn").textContent="⏸";
+  startTimer();
+  showScreen("screen-write");
+  $("editor").focus();
+}
+function startTimer(){
+  stopTimer();
+  renderTimer();
+  timerInt=setInterval(()=>{
+    if(paused) return;
+    timeLeft--;
+    renderTimer();
+    if(timeLeft<=0){ stopTimer(); $("timeupModal").classList.remove("hidden"); }
+  },1000);
+}
+function stopTimer(){ if(timerInt){clearInterval(timerInt); timerInt=null;} }
+function renderTimer(){
+  const m=Math.max(0,Math.floor(timeLeft/60)), s=Math.max(0,timeLeft%60);
+  $("timerDisplay").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  $("timerFill").style.width=(timeLeft/timerTotal*100)+"%";
+  $("timerBar").classList.toggle("warn",timeLeft<=300);
+}
+function togglePause(){
+  paused=!paused;
+  $("pauseBtn").textContent=paused?"▶":"⏸";
+  toast(paused?"Timer paused ⏸ (no pausing in the real exam!)":"Timer running ▶");
+}
+function closeTimeUp(){ $("timeupModal").classList.add("hidden"); submitWriting(true); }
+function exitWriting(){
+  stopTimer();
+  toast("Draft saved 💾 You can continue later.");
+  goHome();
+}
+$("editor").addEventListener("input",()=>{
+  updateWC();
+  if(current) localStorage.setItem("fhe_draft_"+current.id,$("editor").value);
+});
+function updateWC(){
+  const wc=countWords($("editor").value);
+  const el=$("wcNow"); el.textContent=wc;
+  el.className=(current && wc>=current.target)?"wc-ok":"wc-low";
+}
+
+/* ---------- Rubric feedback engine ---------- */
+const LINKERS=["firstly","secondly","thirdly","finally","however","moreover","in addition","furthermore","for example","for instance","therefore","because","although","even though","on the other hand","in conclusion","to sum up","as a result","besides","while","also","in contrast","on the one hand","in my opinion"];
+const ERR_PATTERNS=[
+  {re:/\balot\b/gi, fix:'“alot” → “a lot” (two words)'},
+  {re:/\b(informations|advices|furnitures|equipments|homeworks|knowledges|moneys|stuffs)\b/gi, fix:'Uncountable nouns have no “-s”: information, advice, homework, knowledge…'},
+  {re:/\b(peoples|childrens|mens|womens|feets)\b/gi, fix:'Irregular plurals: people, children, men, women, feet (no extra “-s”)'},
+  {re:/\bmore\s+(better|easier|bigger|smaller|cheaper|worse|happier|faster)\b/gi, fix:'Double comparative: say “better”, not “more better”'},
+  {re:/\b(he|she|it)\s+(don't|dont|have|go|do|want|like|need|study|play|live)\b/gi, fix:'3rd person singular: he/she/it + verb-s (she doesn\'t, he has, it goes…)'},
+  {re:/\bi\s+am\s+agree\b/gi, fix:'“I am agree” → “I agree” (agree is a verb)'},
+  {re:/\bdiscuss\s+about\b/gi, fix:'“discuss about” → “discuss” (no preposition)'},
+  {re:/\bdepend\s+of\b/gi, fix:'“depend of” → “depend on”'},
+  {re:/\b(nowdays|now\s+a\s+days)\b/gi, fix:'Spelling: “nowadays” (one word)'},
+  {re:/\bin\s+nowadays\b/gi, fix:'“in nowadays” → “nowadays” (no “in”)'},
+  {re:/\bvery\s+like\b/gi, fix:'“very like” → “really like” / “like … very much”'},
+  {re:/\bwant\s+(go|to\s+going)\b/gi, fix:'“want” + to + base verb: “want to go”'},
+  {re:/(?:^|[^A-Za-z])i(?=[\s,.!?'])/g, fix:'Always capitalize the pronoun “I”'}
+];
+function analyse(text,prompt){
+  const wc=countWords(text);
+  const lower=text.toLowerCase();
+  const paras=text.split(/\n\s*\n|\n/).map(s=>s.trim()).filter(s=>s.length>30).length || (text.trim()?1:0);
+  const sentences=text.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+  const wordsArr=(lower.match(/[a-zà-ỹ''-]+/g)||[]);
+  const unique=new Set(wordsArr).size;
+  const ttr=wordsArr.length? unique/wordsArr.length : 0;
+  const linkersUsed=[...new Set(LINKERS.filter(l=>lower.includes(l)))];
+  // bullet coverage
+  let covered=0;
+  prompt.keywords.forEach(group=>{ if(group.some(k=>lower.includes(k))) covered++; });
+  // greeting / closing for emails
+  const hasGreeting=/\b(dear|hi|hello)\b/i.test(text.slice(0,60));
+  const hasClosing=/\b(best wishes|best regards|regards|your friend|yours|love|see you soon|sincerely)\b/i.test(text.slice(-120));
+  // errors
+  const errors=[];
+  let errCount=0;
+  ERR_PATTERNS.forEach(p=>{
+    const m=text.match(p.re);
+    if(m){ errCount+=m.length; if(errors.length<6) errors.push(`${p.fix} (found ${m.length}×)`); }
+  });
+  let lowStarts=0;
+  sentences.forEach(s=>{ if(/^[a-zà-ỹ]/.test(s)) lowStarts++; });
+  if(lowStarts>0 && errors.length<6) errors.push(`Start every sentence with a capital letter (${lowStarts} sentence${lowStarts>1?"s":""} to fix)`);
+
+  /* --- scores /10 --- */
+  const wcRatio=Math.min(wc/prompt.target,1);
+  let task=wcRatio*6 + (covered/prompt.keywords.length)*3;
+  if(prompt.type==="email" && hasGreeting && hasClosing) task+=1;
+  if(prompt.type==="essay" && paras>=4) task+=1;
+  task=Math.min(10,task);
+
+  let org = (paras>=4?5:paras>=3?4.5:paras>=2?3.5:2) + Math.min(linkersUsed.length,6)*0.9;
+  org=Math.min(10,org);
+
+  let vocab = Math.min(8,ttr*14) + (wc>=prompt.target*0.9?2:wc>=prompt.target*0.6?1:0);
+  vocab=Math.min(10,vocab);
+
+  let grammar = 10 - errCount*1.2 - lowStarts*0.4;
+  grammar=Math.max(2,Math.min(10,grammar));
+
+  const band=Math.round((task*0.3+org*0.25+vocab*0.2+grammar*0.25)*10)/10;
+  return {wc,paras,ttr,linkersUsed,covered,hasGreeting,hasClosing,errors,errCount,lowStarts,
+          scores:{task,org,vocab,grammar},band};
+}
+function bandLabel(b){
+  if(b>=8.5) return "Excellent — C1 territory! 🏆";
+  if(b>=6) return "Very strong — B2 level! 🌟";
+  if(b>=4) return "B1 achieved — VSTEP pass zone ✅";
+  return "Below B1 — keep practicing! 💪";
+}
+function starsFor(b){ return b>=8?"⭐⭐⭐":b>=5.5?"⭐⭐":b>=3.5?"⭐":"☆"; }
+
+/* ---------- Submit & feedback ---------- */
+let lastResult=null, lastText="";
+function submitWriting(auto){
+  if(!current) return;
+  const text=$("editor").value;
+  const wc=countWords(text);
+  if(!auto && wc<20){ toast("Please write at least 20 words first ✍️"); return; }
+  stopTimer();
+  const r=analyse(text,current);
+  lastResult=r; lastText=text;
+  const xpGain=25 + Math.round(r.band*5);
+  DATA.xp+=xpGain;
+  DATA.attempts.push({pid:current.id,title:current.title,date:new Date().toISOString(),words:r.wc,band:r.band});
+  saveData();
+  localStorage.removeItem("fhe_draft_"+current.id);
+  renderFeedback(r,xpGain);
+  showScreen("screen-feedback");
+  updateXPDisplay();
+}
+function renderFeedback(r,xpGain){
+  $("fbBand").textContent=r.band.toFixed(1);
+  $("fbBandLabel").textContent=bandLabel(r.band);
+  $("fbStars").textContent=starsFor(r.band);
+  $("fbXP").textContent=`+${xpGain} XP`;
+
+  const crits=[
+    {name:"Task fulfillment / Hoàn thành yêu cầu", s:r.scores.task,
+     note:`${r.wc}/${current.target} words · ${r.covered}/${current.keywords.length} required points covered`},
+    {name:"Organization / Bố cục & liên kết", s:r.scores.org,
+     note:`${r.paras} paragraph${r.paras!==1?"s":""} · ${r.linkersUsed.length} linking word${r.linkersUsed.length!==1?"s":""}${r.linkersUsed.length?": "+r.linkersUsed.slice(0,5).join(", "):""}`},
+    {name:"Vocabulary / Từ vựng", s:r.scores.vocab,
+     note:`Word variety: ${(r.ttr*100).toFixed(0)}% unique words`},
+    {name:"Grammar / Ngữ pháp", s:r.scores.grammar,
+     note:r.errCount+r.lowStarts? `${r.errCount+r.lowStarts} issue${r.errCount+r.lowStarts>1?"s":""} detected — see fixes below`:"No common errors detected — great!"}
+  ];
+  $("fbCriteria").innerHTML=crits.map(c=>{
+    const pct=c.s*10;
+    const color=c.s>=7?"var(--success)":c.s>=4.5?"var(--accent)":"var(--error)";
+    return `<div class="crit">
+      <div class="crit-head"><span>${esc(c.name)}</span><span>${c.s.toFixed(1)}/10</span></div>
+      <div class="crit-bar"><div class="crit-fill" style="width:${pct}%;background:${color}"></div></div>
+      <small>${esc(c.note)}</small></div>`;
+  }).join("");
+
+  /* strengths & improvements */
+  const good=[],imp=[];
+  if(r.wc>=current.target) good.push(`Great length — you wrote ${r.wc} words, meeting the ${current.target}-word requirement.`);
+  else imp.push(`Write more: you have ${r.wc} words but the exam requires at least ${current.target}. Short answers lose Task points.`);
+  if(r.covered===current.keywords.length) good.push("You covered ALL the required points in the task — exactly what VSTEP examiners want.");
+  else imp.push(`You covered ${r.covered}/${current.keywords.length} required points. Re-read the bullets and answer every one.`);
+  if(r.linkersUsed.length>=4) good.push(`Nice cohesion — you used linking words like ${r.linkersUsed.slice(0,3).join(", ")}.`);
+  else imp.push("Use more linking words (Firstly, However, For example, In conclusion) to connect your ideas.");
+  if(current.type==="email"){
+    if(r.hasGreeting&&r.hasClosing) good.push("Correct email format with a greeting and a closing — well done!");
+    else imp.push("Email format: open with “Dear/Hi + name,” and close with “Best wishes, + your name”.");
+  } else {
+    if(r.paras>=4) good.push("Clear essay structure with introduction, body paragraphs and conclusion.");
+    else imp.push("Organize your essay into at least 4 paragraphs: introduction → 2 body paragraphs → conclusion.");
+  }
+  if(r.scores.grammar>=8) good.push("Very clean grammar — few or no common errors detected.");
+  if(r.ttr>=0.55) good.push("Good vocabulary variety — you avoid repeating the same words.");
+  else if(imp.length<4) imp.push("Try not to repeat the same words — use synonyms (good → useful, helpful, valuable).");
+  if(!good.length) good.push("You completed the task and submitted on time — that's how progress starts!");
+  if(!imp.length) imp.push("Challenge yourself: add one complex sentence with “although” or “which” next time.");
+
+  $("fbStrengths").innerHTML=good.slice(0,4).map(g=>`<li>${esc(g)}</li>`).join("");
+  $("fbImprove").innerHTML=imp.slice(0,4).map(g=>`<li>${esc(g)}</li>`).join("");
+  if(r.errors.length){
+    $("fbErrWrap").classList.remove("hidden");
+    $("fbErrors").innerHTML=r.errors.map(e=>`<li>${esc(e)}</li>`).join("");
+  } else $("fbErrWrap").classList.add("hidden");
+
+  $("modelBox").classList.add("hidden");
+  $("modelToggle").textContent="👀 Show model answer";
+  $("modelBox").textContent=current.model;
+  $("aiBox").classList.add("hidden"); $("aiBox").textContent="";
+  $("aiBtn").disabled=false; $("aiBtn").innerHTML="✨ Get AI Coach feedback";
+}
+function toggleModel(){
+  const b=$("modelBox"), hidden=b.classList.toggle("hidden");
+  $("modelToggle").textContent=hidden?"👀 Show model answer":"🙈 Hide model answer";
+}
+function retryTask(){ if(current) startTask(current.id); }
+
+/* ---------- Claude AI Coach (optional, needs key) ---------- */
+async function getAIFeedback(){
+  if(!DATA.apiKey){ toast("Add your Claude API key in ⚙️ Settings first"); $("settingsModal").classList.remove("hidden"); return; }
+  if(!lastText.trim()){ toast("No writing to review"); return; }
+  const btn=$("aiBtn"); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Thinking…';
+  const box=$("aiBox"); box.classList.remove("hidden"); box.textContent="🤖 Your AI coach is reading your writing…";
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "x-api-key":DATA.apiKey,
+        "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"
+      },
+      body:JSON.stringify({
+        model:"claude-sonnet-4-6",
+        max_tokens:1000,
+        system:`You are an EFL writing coach for Vietnamese learners at VSTEP B1 / IELTS 5.0–6.5 level.
+Give feedback in this format:
+1. BAND/LEVEL estimate (VSTEP /10)
+2. STRENGTHS (2 points)
+3. AREAS TO IMPROVE (2 points)
+4. ONE corrected sentence example taken from the student's text
+Be encouraging, specific, and concise. Use simple English.`,
+        messages:[{role:"user",content:`WRITING TASK: ${current.text}\nRequired points: ${current.bullets.join("; ")}\nMinimum words: ${current.target}\n\nSTUDENT'S ANSWER:\n${lastText}`}]
+      })
+    });
+    if(!res.ok){ throw new Error("API error "+res.status); }
+    const data=await res.json();
+    box.textContent=(data.content&&data.content[0]&&data.content[0].text)?data.content[0].text:"No feedback returned.";
+    DATA.xp+=25; saveData(); updateXPDisplay(); toast("+25 XP for AI Coach review! ⭐");
+    btn.innerHTML="✅ AI feedback received";
+  }catch(e){
+    box.textContent="⚠️ Could not reach the AI coach. Check your internet connection and API key in ⚙️ Settings.\nKhông kết nối được AI. Kiểm tra mạng và API key trong Cài đặt.";
+    btn.disabled=false; btn.innerHTML="✨ Try again";
+  }
+}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const a=DATA.attempts;
+  $("stAttempts").textContent=a.length;
+  $("stAvg").textContent=a.length?(a.reduce((s,x)=>s+x.band,0)/a.length).toFixed(1):"–";
+  $("stBest").textContent=a.length?Math.max(...a.map(x=>x.band)).toFixed(1):"–";
+  $("stWords").textContent=a.reduce((s,x)=>s+x.words,0);
+  $("stXP").textContent=DATA.xp;
+  /* chart: last 8 */
+  const recent=a.slice(-8);
+  const bars=$("chartBars"), labels=$("chartLabels");
+  bars.innerHTML=""; labels.innerHTML="";
+  $("chartEmpty").style.display=recent.length?"none":"block";
+  recent.forEach(x=>{
+    const bar=document.createElement("div");
+    bar.className="bar";
+    bar.style.height=Math.max(4,x.band*10)+"%";
+    bar.innerHTML=`<span>${x.band.toFixed(1)}</span>`;
+    bars.appendChild(bar);
+    const lb=document.createElement("i");
+    const p=PROMPTS.find(pp=>pp.id===x.pid);
+    lb.textContent="#"+(p?p.num:"?");
+    labels.appendChild(lb);
+  });
+  /* history table */
+  $("historyBody").innerHTML=a.slice().reverse().map(x=>{
+    const d=new Date(x.date);
+    return `<tr><td>${d.toLocaleDateString()}</td><td>${esc(x.title)}</td><td>${x.words}</td><td class="band">${x.band.toFixed(1)}</td></tr>`;
+  }).join("")||`<tr><td colspan="4" style="color:var(--muted)">No attempts yet — start your first task! / Chưa có bài viết nào.</td></tr>`;
+}
+function clearData(){
+  if(!confirm("Delete ALL progress, XP and history? / Xoá toàn bộ tiến độ, XP và lịch sử?")) return;
+  const key=DATA.apiKey;
+  DATA={xp:0,attempts:[],apiKey:key};
+  saveData();
+  PROMPTS.forEach(p=>localStorage.removeItem("fhe_draft_"+p.id));
+  renderDashboard(); renderPromptList(); updateXPDisplay();
+  toast("All data reset 🗑️");
+}
+
+/* ---------- Goodbye ---------- */
+function renderGoodbye(){
+  stopTimer();
+  const a=DATA.attempts;
+  const done=new Set(a.map(x=>x.pid)).size;
+  $("byeHeadline").textContent = done>=10 ? "🏆 You completed all 10 tasks!" :
+    a.length? "Great work today!" : "See you soon!";
+  $("byeStats").innerHTML = a.length
+    ? `This journey so far: <b>${a.length}</b> attempt${a.length>1?"s":""}, <b>${a.reduce((s,x)=>s+x.words,0)}</b> words written, best band <b>${Math.max(...a.map(x=>x.band)).toFixed(1)}/10</b>, and <b>${DATA.xp} XP</b> earned. ✨`
+    : `Your VSTEP B1 writing journey is waiting — come back any time, your progress is saved on this device. ✨`;
+}
+
+/* ---------- Warn before closing mid-exam ---------- */
+window.addEventListener("beforeunload",e=>{
+  if(timerInt && timeLeft>0 && timeLeft<timerTotal){ e.preventDefault(); e.returnValue=""; }
+});
+
+/* ---------- Init ---------- */
+updateXPDisplay();
+renderPromptList();
+</script>
+</body>
+</html>
